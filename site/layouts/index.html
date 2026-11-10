@@ -1,6 +1,6 @@
 {{ define "main" }}
   {{ $events := sort site.Data.events "start" "asc" }}
-  {{ $next := cond (gt (len $events) 0) (index $events 0) nil }}
+  {{ $next := first 3 $events }}
 
   <section class="hero hero-image home-hero fade-in">
     <img class="hero-bg" src="/images/three_champs.jpg" alt="Three aircraft flying in formation over a snowy field">
@@ -46,6 +46,8 @@
   <section class="container section fade-in">
     <h2>Next Up</h2>
     {{ with $next }}
+      <div class="grid events">
+      {{ range . }}
       <article class="card">
         <h3><a href="/events/{{ .slug }}/">{{ .title }}</a></h3>
         <p class="meta">
@@ -62,6 +64,8 @@
           <a class="button secondary" href="{{ .icsPath }}">Add to Calendar (.ics)</a>
         </div>
       </article>
+      {{ end }}
+      </div>
     {{ else }}
       <article class="card">
         <h3>No upcoming events found yet.</h3>
