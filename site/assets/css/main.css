@@ -327,6 +327,23 @@ main > .hero-image:first-child:not(.subject-hero) .hero-content {
 }
 .site-tint p { max-width: 66ch; }
 
+.first-visit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: start;
+  gap: 1.5rem 2.5rem;
+}
+
+.first-visit-layout p:first-child { margin-top: 0; }
+.visitor-parking-map { margin: 0; }
+.visitor-parking-map img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.visitor-parking-map figcaption { margin-top: .5rem; }
+
+@media (max-width: 720px) {
+  .first-visit-layout { grid-template-columns: minmax(0, 1fr); }
+  .visitor-parking-map { max-width: 24rem; }
+}
+
 .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 
 .button {
