@@ -24,7 +24,7 @@
       </script>
     {{ end }}
   </head>
-  <body>
+  <body{{ if .IsHome }} class="home-page"{{ end }}>
     {{ with site.Params.announcement }}
       <aside class="session-announcement" aria-label="Upcoming Ground School session">
         <div class="container session-announcement-inner">
