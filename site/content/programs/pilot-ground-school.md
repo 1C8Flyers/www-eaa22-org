@@ -27,6 +27,6 @@ EAA Chapter 22 offers an affordable **Private Pilot Ground School** for aviation
 - Aviation enthusiasts wanting a stronger technical foundation
 - Learners preparing for the FAA Private Pilot Knowledge Test
 
-Chapter 22 aims to keep aviation education accessible: members may attend at low/no cost, and non-members are welcome with a small donation.
+Ground School is **free for Chapter 22 members** and **$50 for non-members**. [Join EAA Chapter 22](/join/).
 
 [Ground School Sign-Up](https://www.eaa22.org/pilot-ground-school/sign-up)

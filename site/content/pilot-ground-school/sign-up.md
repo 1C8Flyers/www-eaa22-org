@@ -3,7 +3,14 @@ title: "Pilot Ground School Sign-Up"
 url: "/pilot-ground-school/sign-up/"
 ---
 
-The next Pilot Ground School session starts **January 13, 2027** and runs for **14 weeks**. Complete the form below to register.
+The next Pilot Ground School session starts **January 13, 2027** and runs for **14 weeks**.
+
+## Course cost
+
+- **Chapter 22 members:** Free
+- **Non-members:** $50
+
+[Join EAA Chapter 22](/join/) for free Ground School. Complete the form below to register.
 
 <style>
 .cf-signup{font-family:Arial,sans-serif;width:100%;max-width:100%;background:#fff;border-radius:14px;box-shadow:0 16px 30px rgba(15,23,42,.08);padding:22px}
