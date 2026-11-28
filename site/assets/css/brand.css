@@ -1,9 +1,10 @@
 :root {
   --brand-primary: #0474bc;
   --brand-accent: #f9e6bd;
-  --brand-bg: #a2bfc7;
+  --brand-bg: #faf9f6;
+  --brand-tint: #edf2ec;
   --brand-text: #4c5e7a;
-  --brand-muted: #6a8397;
+  --brand-muted: #586b79;
   --brand-card: #ffffff;
-  --brand-border: #cfdae8;
+  --brand-border: #d9ddd6;
 }
