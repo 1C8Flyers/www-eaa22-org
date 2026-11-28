@@ -1,7 +1,8 @@
 {{ define "main" }}
+  {{ $isProgram := eq .Section "programs" }}
   {{ with .Params.heroImage }}
     {{ $heroPos := $.Params.heroPosition | default "center" }}
-    <section class="hero hero-image fade-in">
+    <section class="hero hero-image{{ if $isProgram }} programs-hero{{ end }} fade-in">
       <img class="hero-bg" src="{{ . }}" alt="{{ $.Params.heroAlt | default $.Title }}" style="object-position: {{ $heroPos }};">
       <div class="container hero-content">
         <h1>{{ $.Title }}</h1>
@@ -17,8 +18,8 @@
     </a>
     {{ if not .Params.heroImage }}<h1>{{ .Title }}</h1>{{ end }}
   </section>
-  <section class="container section">
-    <article class="card fade-in">
+  <section class="container section{{ if $isProgram }} program-content{{ end }}">
+    <article class="{{ if $isProgram }}program-prose{{ else }}card{{ end }} fade-in">
       {{ .Content }}
     </article>
   </section>
