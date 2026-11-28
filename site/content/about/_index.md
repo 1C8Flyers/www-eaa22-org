@@ -3,7 +3,7 @@ title: "About EAA Chapter 22"
 description: "Learn about EAA Chapter 22 at Cottonwood Airport in Rockford, Illinois."
 ---
 
-# EAA Chapter 22 — Rockford, Illinois
+## EAA Chapter 22 — Rockford, Illinois
 Cottonwood Airport (1C8)
 
 We’re a community of passionate aviation enthusiasts who promote and support recreational flying. Our mission is to grow participation in aviation by promoting the Spirit of Aviation — through education, events, youth programs, and a welcoming chapter culture.

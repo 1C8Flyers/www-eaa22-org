@@ -4,7 +4,7 @@ description: "Learn about the EAA Chapter 22 flight simulator at Cottonwood Airp
 layout: "default"
 heroImage: "/images/flight-sim.png"
 heroAlt: "Instructor guiding a student at the Chapter 22 flight simulator"
-heroPosition: "center"
+heroPosition: "64% 25%"
 ---
 
 ## Introduction

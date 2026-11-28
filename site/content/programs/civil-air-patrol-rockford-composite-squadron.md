@@ -2,7 +2,7 @@
 title: "Civil Air Patrol — Rockford Composite Squadron"
 heroImage: "/images/cap.jpeg"
 heroAlt: "Civil Air Patrol cadets presenting colors at a chapter event"
-heroPosition: "center 70%"
+heroPosition: "59% center"
 ---
 
 The Rockford Composite Squadron of the Civil Air Patrol (CAP) is an integral part of the Rockford aviation community. Chapter 22 is proud to support and collaborate with its members. As the **official civilian auxiliary of the United States Air Force**, CAP provides vital emergency services, cadet programs, and aerospace education..

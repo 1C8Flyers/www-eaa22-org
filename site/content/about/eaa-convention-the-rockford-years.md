@@ -5,7 +5,7 @@ heroAlt: "Historic entrance sign from the EAA Fly-In Convention years in Rockfor
 heroPosition: "center 35%"
 ---
 
-# The EAA Convention — Rockford Years (1959–1969)
+## The EAA Convention — Rockford Years (1959–1969)
 
 Before Oshkosh became the home of the world’s largest aviation celebration, the EAA Fly-In Convention found its roots in Rockford, Illinois. From 1959 through 1969, Rockford hosted a formative era of EAA history that helped define the organization’s culture, scale, and identity.
 

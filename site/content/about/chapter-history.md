@@ -2,7 +2,7 @@
 title: "Chapter History"
 ---
 
-# History
+## History
 
 *Compiled from chapter records and notes, including work by former newsletter editor Nick Lung.*
 

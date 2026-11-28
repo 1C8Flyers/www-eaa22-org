@@ -1,8 +1,8 @@
 ---
 title: "Pilot Ground School"
-heroImage: "/images/ground-school.jpg"
+heroImage: "/images/ground-school-E488EFEA.jpg"
 heroAlt: "Pilot ground school class in session with an instructor presenting to attendees"
-heroPosition: "center"
+heroPosition: "48% center"
 ---
 
 EAA Chapter 22 offers an affordable **Private Pilot Ground School** for aviation enthusiasts preparing for the Private Pilot Certificate and FAA knowledge test.

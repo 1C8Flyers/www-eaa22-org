@@ -4,7 +4,7 @@ description: "EAA Chapter 22 introduces youth ages 8–17 to aviation through sa
 layout: "young-eagles"
 heroImage: "/images/young-eagles-hero.png"
 heroAlt: "Young Eagles participants preparing for a flight at Cottonwood Airport"
-heroPosition: "center"
+heroPosition: "46% top"
 ---
 
 Young Eagles is EAA’s signature youth flight experience, giving ages 8–17 a safe and memorable first introduction to aviation with EAA Chapter 22.

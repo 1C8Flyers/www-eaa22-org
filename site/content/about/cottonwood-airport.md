@@ -2,7 +2,7 @@
 title: "Cottonwood Airport"
 ---
 
-# Cottonwood Airport — 1C8
+## Cottonwood Airport — 1C8
 
 Cottonwood Airport has been a cornerstone of Rockford-area grassroots aviation since the late 1940s. The original application was made in 1946, and the airport certificate was issued in 1947. Early plans included north-south and east-west grass runways that made Cottonwood an accessible local training and recreational field.
 
