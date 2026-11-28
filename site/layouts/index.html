@@ -2,33 +2,44 @@
   {{ $events := sort site.Data.events "start" "asc" }}
   {{ $next := first 3 $events }}
 
-  <section class="hero hero-image home-hero">
-    <img class="hero-bg" src="/images/three_champs.jpg" alt="Three aircraft flying in formation over a snowy field">
-    <div class="container hero-content">
+  <section class="home-hero">
+    <img class="home-hero-photo" src="/images/cottonwood-biplane-ride.webp" width="2000" height="1500" alt="People getting ready for a ride in a colorful biplane outside the EAA hangar at Cottonwood Airport" fetchpriority="high">
+    <div class="container home-hero-heading">
       <h1>This is where aviation lives in Rockford.</h1>
-      <p>Since 1956, EAA Chapter 22 has been the heartbeat of aviation at Cottonwood Airport — bringing pilots, builders, families, and future aviators together to fly, learn, and belong.</p>
-      <div class="cta-row">
-        <a class="button primary" href="#next-up">See Upcoming Events</a>
-      </div>
+      <a class="button primary hero-gold-action" href="#next-up">See Upcoming Events</a>
     </div>
   </section>
 
-  <section class="container section home-events" id="next-up">
-    <h2>Next Up</h2>
-    {{ with $next }}
-      <div class="grid events">
-      {{ range . }}
-        {{ partial "event-card.html" (dict "title" .title "start" .start "allDay" .allDay "location" (.location | default "") "category" .category "image" .image "href" (printf "/events/%s/" .slug)) }}
-      {{ end }}
+  <section class="home-visit">
+    <div class="container home-visit-inner">
+      <div>
+        <h2>Cottonwood Airport</h2>
+        <p>5105 Auburn St, Rockford, IL</p>
       </div>
-    {{ else }}
-      <article class="card">
+      <ul>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cottonwood+Airport%2C+5105+Auburn+St%2C+Rockford%2C+IL">Directions to Cottonwood Airport</a></li>
+        <li><a href="/about/cottonwood-airport/#first-visit">Visitor parking at Cottonwood Airport</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="container section home-arrival">
+    <section class="home-events" id="next-up">
+      <h2>Next Up</h2>
+      {{ with $next }}
+        <ul class="event-rows">
+        {{ range . }}
+          <li>{{ partial "event-card.html" (dict "title" .title "start" .start "allDay" .allDay "location" (.location | default "") "category" .category "image" .image "href" (printf "/events/%s/" .slug) "compact" true) }}</li>
+        {{ end }}
+        </ul>
+      {{ else }}
         <h3>No upcoming events found yet.</h3>
         <p class="meta">Calendar sync may still be running. Please check back soon.</p>
-      </article>
-    {{ end }}
-    <p><a href="/events/#upcoming-events">View the full event calendar</a></p>
-  </section>
+      {{ end }}
+      <a href="/events/#upcoming-events">View the full event calendar</a>
+    </section>
+    <p class="home-intro">Since 1956, EAA Chapter 22 has been the heartbeat of aviation at Cottonwood Airport — bringing pilots, builders, families, and future aviators together to fly, learn, and belong.</p>
+  </div>
 
   <section class="home-story">
     <div class="container home-story-layout">
@@ -37,13 +48,33 @@
         <p>At Cottonwood, aviation is something we do together. We share what we know, lend a hand on aircraft projects, and introduce the next generation to flying. A chapter meeting is a good place to get to know us.</p>
         <a href="/events/#upcoming-events">Find a chapter meeting</a>
       </div>
-      <img src="/images/cottonwood-taildragger-conversation.webp" width="1280" height="1008" alt="Three people talking beside a red-and-cream taildragger on a grass airfield" loading="lazy">
+      <img src="/images/chapter-group.webp" width="2000" height="850" alt="Chapter members posing with model aircraft inside a hangar" loading="lazy">
+    </div>
+  </section>
+
+  <section class="home-involvement">
+    <div class="container section">
+      <h2>Come Get Involved</h2>
+      <ul class="home-paths">
+        <li>
+          <h3><a href="/programs/young-eagles/">Explore Young Eagles</a></h3>
+          <p>Free introductory flights for youth ages 8–17.</p>
+        </li>
+        <li>
+          <h3><a href="/programs/pilot-ground-school/">Explore Ground School</a></h3>
+          <p>Learn the basics of flight with local instructors.</p>
+        </li>
+        <li>
+          <h3><a href="/join/">Join Chapter 22</a></h3>
+          <p>Fly, build, and volunteer with your local EAA chapter.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section class="container section home-gallery">
     <h2>Life at Cottonwood</h2>
-    <div class="photo-strip">
+    <div class="photo-strip home-photo-story">
       {{ $photos := slice }}
       {{ with site.Data.photos }}
         {{ with .photos }}
@@ -79,26 +110,6 @@
       </figure>
     </dialog>
     <script src="{{ "js/photo-viewer.js" | relURL }}" defer></script>
-  </section>
-
-  <section class="home-involvement">
-    <div class="container section">
-      <h2>Come Get Involved</h2>
-      <ul class="home-paths">
-        <li>
-          <h3><a href="/programs/young-eagles/">Explore Young Eagles</a></h3>
-          <p>Free introductory flights for youth ages 8–17.</p>
-        </li>
-        <li>
-          <h3><a href="/programs/pilot-ground-school/">Explore Ground School</a></h3>
-          <p>Learn the basics of flight with local instructors.</p>
-        </li>
-        <li>
-          <h3><a href="/join/">Join Chapter 22</a></h3>
-          <p>Fly, build, and volunteer with your local EAA chapter.</p>
-        </li>
-      </ul>
-    </div>
   </section>
 
 {{ end }}

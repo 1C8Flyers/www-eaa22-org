@@ -1,0 +1,33 @@
+{{ define "main" }}
+  <section class="about-chapter-lead">
+    <img class="about-chapter-photo" src="/images/chapter-group.webp" width="2000" height="850" alt="EAA Chapter 22 members gathered with their model aircraft" fetchpriority="high">
+    <div class="container section">
+      <h1>{{ .Title }}</h1>
+      <div class="about-chapter-intro">
+        {{ .RenderString (dict "display" "block") .Params.chapterIntro }}
+      </div>
+    </div>
+  </section>
+  <div class="container section about-chapter-guide">
+    <section class="about-chapter-activities">
+      {{ .Content }}
+      <nav class="about-action-links" aria-label="Chapter activities">
+        <a href="/events/#upcoming-events">View the full event calendar</a>
+        <a href="/about/cottonwood-airport/#first-visit">Planning your first visit?</a>
+      </nav>
+    </section>
+    <section class="about-chapter-roots">
+      {{ .RenderString (dict "display" "block") .Params.chapterRoots }}
+    </section>
+  </div>
+  <div class="site-tint">
+    <div class="container section about-principles">
+      {{ range .Params.chapterPrinciples }}
+        <section>
+          <h2 id="{{ .title | anchorize }}">{{ .title }}</h2>
+          <p>{{ .text }}</p>
+        </section>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

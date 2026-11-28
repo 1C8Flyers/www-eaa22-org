@@ -1,58 +1,38 @@
 {{ define "main" }}
-  <section class="hero hero-image donate-hero fade-in">
-    <img class="hero-bg" src="/images/chapter-group.webp" alt="EAA Chapter 22 members gathered together at the chapter meeting space">
-    <div class="container hero-content donate-hero-content">
+  <section class="donate-lead">
+    <img class="about-chapter-photo" src="/images/chapter-group.webp" width="2000" height="850" alt="EAA Chapter 22 members gathered together at the chapter meeting space" fetchpriority="high">
+    <div class="container section donate-lead-content">
       <h1>Keep Aviation Thriving in Rockford</h1>
       <p>For nearly 70 years, EAA Chapter 22 has served Rockford from our home at Cottonwood Airport on the west side. What began as a small group of aviators has grown into a lasting community asset — introducing youth to flight, providing aviation education, and keeping grassroots aviation accessible in our city.</p>
       <p>Your support helps ensure aviation opportunity remains part of Rockford’s future.</p>
-      <div class="cta-row donate-hero-cta">
-        <a class="button primary" href="https://square.link/u/qmFbrOdR" target="_blank" rel="noopener">Support Aviation in Rockford</a>
+      <div class="cta-row">
+        <a class="button primary hero-gold-action" href="https://square.link/u/qmFbrOdR" target="_blank" rel="noopener">Support Aviation in Rockford</a>
       </div>
     </div>
   </section>
 
   <section class="container section donate-section">
-    <h2 class="donate-section-title">Our Impact</h2>
+    <h2>Our Impact</h2>
     <div class="grid donate-impact-grid">
-      <article class="card donate-impact-card fade-in">
-        <div class="donate-impact-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" focusable="false">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-          </svg>
-        </div>
+      <article class="donate-impact-item">
         <h3>Hundreds of Young Eagles Each Year</h3>
         <p>We fly hundreds of local youth annually through EAA’s nationally recognized Young Eagles program — free introductory flights that often spark lifelong interest in aviation and STEM.</p>
         <a href="/programs/young-eagles/">Learn More About Young Eagles</a>
       </article>
 
-      <article class="card donate-impact-card fade-in">
-        <div class="donate-impact-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" focusable="false">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347M4.26 10.147A50.636 50.636 0 0 1 12 13.489a50.636 50.636 0 0 1 7.74-3.342M6.75 7.5 12 4.5l5.25 3M12 13.489v7.415" />
-          </svg>
-        </div>
+      <article class="donate-impact-item">
         <h3>Full Ride Private Pilot Scholarships</h3>
         <p>Through participation in the EAA Ray Aviation Scholarship program, Chapter 22 awards multiple full private pilot scholarships each year, helping selected students complete their flight training at no cost.</p>
         <a href="/programs/aviation-scholarships/">Learn More About Scholarships</a>
       </article>
 
-      <article class="card donate-impact-card fade-in">
-        <div class="donate-impact-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" focusable="false">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.483 9.246 5 7.5 5S4.168 5.483 3 6.253v13C4.168 18.483 5.754 18 7.5 18s3.332.483 4.5 1.253m0-13C13.168 5.483 14.754 5 16.5 5s3.332.483 4.5 1.253v13C19.832 18.483 18.246 18 16.5 18s-3.332.483-4.5 1.253" />
-          </svg>
-        </div>
+      <article class="donate-impact-item">
         <h3>Education &amp; Mentorship</h3>
         <p>Ground school, safety seminars, build projects, and hands-on workshops connect experienced aviators with the next generation.</p>
         <a href="/programs/pilot-ground-school/">Learn More About Ground School</a>
       </article>
 
-      <article class="card donate-impact-card fade-in">
-        <div class="donate-impact-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" focusable="false">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15a.75.75 0 0 1 .75.75V21h-16.5V3.75A.75.75 0 0 1 4.5 3Zm3 3v3m0 3v3m3-9v3m0 3v3m3-9v3m0 3v3" />
-          </svg>
-        </div>
+      <article class="donate-impact-item">
         <h3>A Community Anchor at Cottonwood</h3>
         <p>From Cottonwood Airport (1C8), we host public events and educational programs that strengthen aviation across Rockford and Northern Illinois.</p>
       </article>
@@ -75,19 +55,19 @@
 
   <section class="container section donate-section">
     <h2>Ways to Support</h2>
-    <div class="donate-ways-list">
-      <article class="card fade-in"><p>Make a one-time gift</p></article>
-      <article class="card fade-in"><p>Become a monthly supporter</p></article>
-      <article class="card fade-in"><p>Sponsor a Young Eagles rally or community event</p></article>
-      <article class="card fade-in"><p>Support our scholarship efforts</p></article>
-    </div>
+    <ul class="donate-ways-list">
+      <li>Make a one-time gift</li>
+      <li>Become a monthly supporter</li>
+      <li>Sponsor a Young Eagles rally or community event</li>
+      <li>Support our scholarship efforts</li>
+    </ul>
   </section>
 
   <section class="container section donate-section donate-closing">
     <h2>A Community That Invests in Flight</h2>
     <p>Rockford has a proud aviation heritage. From Cottonwood Airport on the west side, Chapter 22 continues that tradition by inspiring youth, mentoring pilots, and bringing neighbors together around flight.</p>
     <p>With your support, aviation in Rockford will not only endure — it will thrive.</p>
-    <div class="cta-row donate-closing-cta">
+    <div class="cta-row">
       <a class="button primary" href="https://square.link/u/qmFbrOdR" target="_blank" rel="noopener">Support Aviation in Rockford</a>
     </div>
   </section>

@@ -1,0 +1,18 @@
+{{ define "main" }}
+  {{ $formFirst := .Params.formLead }}
+  {{ $info := partial "chapter-form-info.html" . }}
+  <div class="chapter-form-heading">
+    <div class="container section">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.formLead }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </div>
+  <div class="container section chapter-form-layout{{ if $formFirst }} chapter-form-first{{ end }}">
+    {{ if not $formFirst }}{{ $info }}{{ end }}
+    <div class="chapter-form-entry">
+      {{ with .Params.formPrompt }}<p class="chapter-form-prompt">{{ . }}</p>{{ end }}
+      {{ .Content }}
+    </div>
+    {{ if $formFirst }}{{ $info }}{{ end }}
+  </div>
+{{ end }}

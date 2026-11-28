@@ -26,10 +26,6 @@ timeZone = "America/Chicago"
 
 [menu]
   [[menu.main]]
-    name = "Home"
-    url = "/"
-    weight = 1
-  [[menu.main]]
     name = "Events"
     url = "/events/"
     weight = 10
@@ -38,52 +34,62 @@ timeZone = "America/Chicago"
     url = "/programs/"
     weight = 20
   [[menu.main]]
-    name = "About"
-    identifier = "about"
-    url = "/about/"
-    weight = 60
+    name = "Visit"
+    identifier = "visit"
+    url = "/about/cottonwood-airport/"
+    weight = 30
     [menu.main.params]
-      menuLinkName = "About the Chapter"
+      menuLinkName = "Cottonwood Airport"
+  [[menu.main]]
+    name = "Visitor Parking"
+    url = "/about/cottonwood-airport/#first-visit"
+    parent = "visit"
+    weight = 31
+  [[menu.main]]
+    name = "Weather"
+    url = "/weather/"
+    parent = "visit"
+    weight = 32
+  [[menu.main]]
+    name = "Pilot Quick Reference"
+    url = "/airport-info/"
+    parent = "visit"
+    weight = 33
+  [[menu.main]]
+    name = "Airport Website"
+    url = "https://www.cottonwoodairport.com"
+    parent = "visit"
+    weight = 34
   [[menu.main]]
     name = "Get Involved"
     identifier = "get-involved"
     url = "#"
     weight = 40
   [[menu.main]]
-    name = "More"
-    identifier = "more"
-    url = "#"
-    weight = 50
-  [[menu.main]]
-    name = "Airport Info"
-    url = "https://www.cottonwoodairport.com"
-    parent = "about"
-    weight = 61
-
-  [[menu.main]]
     name = "Join"
     url = "/join/"
     parent = "get-involved"
     weight = 41
   [[menu.main]]
-    name = "Submit Photo"
-    url = "/submit-photo/"
+    name = "Donate"
+    url = "/donate/"
     parent = "get-involved"
     weight = 42
 
   [[menu.main]]
-    name = "Weather"
-    url = "/weather/"
-    parent = "more"
-    weight = 51
+    name = "Submit Photo"
+    url = "/submit-photo/"
+    parent = "get-involved"
+    weight = 43
   [[menu.main]]
-    name = "Support Us"
-    url = "/donate/"
-    parent = "more"
-    weight = 52
+    name = "About"
+    identifier = "about"
+    url = "/about/"
+    weight = 50
+    [menu.main.params]
+      excludePrefix = "/about/cottonwood-airport/"
   [[menu.main]]
     name = "Contact"
     url = "/contact/"
-    parent = "more"
-    weight = 53
+    weight = 60
 

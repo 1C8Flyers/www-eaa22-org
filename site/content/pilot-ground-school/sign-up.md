@@ -1,42 +1,31 @@
 ---
 title: "Pilot Ground School Sign-Up"
 url: "/pilot-ground-school/sign-up/"
+layout: "registration"
+registrationOverview: |
+  The next Pilot Ground School session starts **January 13, 2027** and runs for **14 weeks**.
+
+  ## Course cost
+
+  - **Chapter 22 members:** Free
+  - **Non-members:** $50
+
+  [Join EAA Chapter 22](/join/) for free Ground School. Complete the form below to register.
 ---
 
-The next Pilot Ground School session starts **January 13, 2027** and runs for **14 weeks**.
-
-## Course cost
-
-- **Chapter 22 members:** Free
-- **Non-members:** $50
-
-[Join EAA Chapter 22](/join/) for free Ground School. Complete the form below to register.
-
-<style>
-.cf-signup{font-family:Arial,sans-serif;width:100%;max-width:100%;background:#fff;border-radius:14px;box-shadow:0 16px 30px rgba(15,23,42,.08);padding:22px}
-.cf-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.cf-field{display:flex;flex-direction:column;gap:6px}
-.cf-field label{font-size:13px;color:#374151;font-weight:600}
-.cf-field input,.cf-field select{padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
-.cf-full{grid-column:span 2}
-.cf-notice{margin-top:10px;padding:10px 12px;border-radius:10px;background:#eff6ff;color:#1e3a8a;font-size:12px}
-.cf-actions{margin-top:14px;display:flex;justify-content:flex-end}
-.cf-submit{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer}
-@media (max-width:640px){.cf-grid{grid-template-columns:1fr}.cf-full{grid-column:span 1}}
-</style>
-<form class="cf-signup" method="POST" action="https://chapterforge.eaa22.org/public/member-signup">
+<form class="cf-signup chapter-form" method="POST" action="https://chapterforge.eaa22.org/public/member-signup">
   <div class="cf-grid">
-    <div class="cf-field"><label>First Name</label><input name="FirstName" required /></div>
-    <div class="cf-field"><label>Last Name</label><input name="LastName" required /></div>
-    <div class="cf-field"><label>Email</label><input name="Email" type="email" required /></div>
-    <div class="cf-field"><label>EAA Number (optional)</label><input name="EAANumber" /></div>
-    <div class="cf-field cf-full"><label>Street Address</label><input name="Street" required /></div>
-    <div class="cf-field"><label>City</label><input name="City" required /></div>
-    <div class="cf-field"><label>State</label><input name="State" required /></div>
-    <div class="cf-field"><label>ZIP</label><input name="Zip" required /></div>
+    <div class="cf-field"><label for="gs-first-name">First Name</label><input id="gs-first-name" name="FirstName" autocomplete="given-name" required /></div>
+    <div class="cf-field"><label for="gs-last-name">Last Name</label><input id="gs-last-name" name="LastName" autocomplete="family-name" required /></div>
+    <div class="cf-field"><label for="gs-email">Email</label><input id="gs-email" name="Email" type="email" autocomplete="email" required /></div>
+    <div class="cf-field"><label for="gs-eaa-number">EAA Number (optional)</label><input id="gs-eaa-number" name="EAANumber" /></div>
+    <div class="cf-field cf-full"><label for="gs-street">Street Address</label><input id="gs-street" name="Street" autocomplete="street-address" required /></div>
+    <div class="cf-field"><label for="gs-city">City</label><input id="gs-city" name="City" autocomplete="address-level2" required /></div>
+    <div class="cf-field"><label for="gs-state">State</label><input id="gs-state" name="State" autocomplete="address-level1" required /></div>
+    <div class="cf-field"><label for="gs-zip">ZIP</label><input id="gs-zip" name="Zip" autocomplete="postal-code" required /></div>
     <div class="cf-field cf-full">
-      <label>How did you hear about us?</label>
-      <select name="HearAbout">
+      <label for="gs-hear-about">How did you hear about us?</label>
+      <select id="gs-hear-about" name="HearAbout">
         <option value="">Select...</option>
         <option>Friend or family</option>
         <option>Chapter event</option>

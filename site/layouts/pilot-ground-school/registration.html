@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <div class="chapter-form-heading">
+    <div class="container section">
+      <a href="/programs/pilot-ground-school/">Pilot Ground School</a>
+      <h1>{{ .Title }}</h1>
+    </div>
+  </div>
+  <div class="container section chapter-form-layout">
+    <section class="chapter-form-info ground-school-signup-info" aria-labelledby="course-cost">
+      {{ .RenderString (dict "display" "block") .Params.registrationOverview }}
+    </section>
+    <div>{{ .Content }}</div>
+  </div>
+{{ end }}

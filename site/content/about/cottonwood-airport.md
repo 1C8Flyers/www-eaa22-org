@@ -1,5 +1,6 @@
 ---
 title: "Cottonwood Airport"
+layout: "airport"
 ---
 
 ## Cottonwood Airport — 1C8

@@ -1,5 +1,6 @@
 ---
 title: "Pilot Ground School"
+layout: "ground-school"
 heroImage: "/images/ground-school-E488EFEA.jpg"
 heroAlt: "Pilot ground school class in session with an instructor presenting to attendees"
 heroPosition: "48% center"
@@ -10,8 +11,6 @@ EAA Chapter 22 offers an affordable **Private Pilot Ground School** for aviation
 ## Upcoming session
 
 **Starts January 13, 2027 — 14-week course**
-
-<p><a class="button primary" href="/pilot-ground-school/sign-up/">Register for Ground School</a></p>
 
 ## Course highlights
 

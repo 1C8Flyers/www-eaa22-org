@@ -1,8 +1,11 @@
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/images/EAA22_Logo.png" alt="EAA Chapter 22 Rockford Illinois logo">
-      <span>EAA Chapter 22 - Rockford, IL</span>
+    <a class="brand" href="/" aria-label="EAA Chapter 22 home" {{ if .IsHome }}aria-current="page"{{ end }}>
+      <img class="brand-logo" src="/images/EAA22_Logo.png" width="544" height="544" alt="">
+      <span class="brand-name">
+        <strong>EAA Chapter 22</strong>
+        <span>Rockford, IL</span>
+      </span>
     </a>
 
     <button class="nav-toggle button secondary" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menu</button>
@@ -17,6 +20,9 @@
             {{ else if ne .URL "#" }}
               {{ $isActive = hasPrefix $current .URL }}
             {{ end }}
+            {{ with .Params.excludePrefix }}
+              {{ if hasPrefix $current . }}{{ $isActive = false }}{{ end }}
+            {{ end }}
             {{ $hasChildActive := false }}
             {{ range .Children }}
               {{ if and (ne .URL "/") (hasPrefix $current .URL) }}
@@ -25,11 +31,11 @@
             {{ end }}
 
             {{ if gt (len .Children) 0 }}
-              <details class="nav-dropdown {{ if $hasChildActive }}active{{ end }}" {{ if $hasChildActive }}open{{ end }}>
+              <details class="nav-dropdown {{ if or $isActive $hasChildActive }}active{{ end }}">
                 <summary class="nav-parent">{{ .Name }}</summary>
                 <div class="nav-menu">
                   {{ if ne .URL "#" }}
-                    <a href="{{ .URL }}" class="{{ if $isActive }}active{{ end }}">{{ .Params.menuLinkName | default .Name }}</a>
+                    <a href="{{ .URL }}" class="{{ if $isActive }}active{{ end }}" {{ if eq $current .URL }}aria-current="page"{{ end }}>{{ .Params.menuLinkName | default .Name }}</a>
                   {{ end }}
                   {{ range .Children }}
                     {{ $childActive := false }}
@@ -38,12 +44,12 @@
                     {{ else }}
                       {{ $childActive = hasPrefix $current .URL }}
                     {{ end }}
-                    <a href="{{ .URL }}" class="{{ if $childActive }}active{{ end }}">{{ .Name }}</a>
+                    <a href="{{ .URL }}" class="{{ if $childActive }}active{{ end }}" {{ if eq $current .URL }}aria-current="page"{{ end }}>{{ .Name }}</a>
                   {{ end }}
                 </div>
               </details>
             {{ else }}
-              <a href="{{ .URL }}" class="{{ if $isActive }}active{{ end }}">{{ .Name }}</a>
+              <a href="{{ .URL }}" class="{{ if $isActive }}active{{ end }}" {{ if eq $current .URL }}aria-current="page"{{ end }}>{{ .Name }}</a>
             {{ end }}
           {{ end }}
         {{ end }}
@@ -56,6 +62,15 @@
 (() => {
   const header = document.querySelector('.site-header');
   if (!header) return;
+
+  {{ if .IsHome }}
+  const updateMasthead = () => {
+    header.classList.toggle('is-stuck', window.scrollY > 0 && header.getBoundingClientRect().top <= 0);
+  };
+  window.addEventListener('scroll', updateMasthead, { passive: true });
+  window.addEventListener('resize', updateMasthead);
+  updateMasthead();
+  {{ end }}
 
   const menu = header.querySelector('.nav-toggle');
   const setMenu = (open) => menu.setAttribute('aria-expanded', String(open));
@@ -78,7 +93,7 @@
   });
 
   document.addEventListener('click', (event) => {
-    if (!header.contains(event.target)) {
+    if (!header.contains(event.target) || event.target.closest('a[href]')) {
       closeAllExcept(null);
       setMenu(false);
     }
@@ -86,10 +101,13 @@
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
+    const activeDropdown = dropdowns.find((dropdown) => dropdown.open && dropdown.contains(document.activeElement));
     closeAllExcept(null);
     if (menu.getClientRects().length && menu.getAttribute('aria-expanded') === 'true') {
       setMenu(false);
       menu.focus();
+    } else {
+      activeDropdown?.querySelector('summary')?.focus();
     }
   });
 })();

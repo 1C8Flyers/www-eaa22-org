@@ -5,11 +5,12 @@ layout: "young-eagles"
 heroImage: "/images/young-eagles-hero.png"
 heroAlt: "Young Eagles participants preparing for a flight at Cottonwood Airport"
 heroPosition: "46% top"
+registrationUrl: "https://www.eaachapters.org/"
 ---
 
 Young Eagles is EAA’s signature youth flight experience, giving ages 8–17 a safe and memorable first introduction to aviation with EAA Chapter 22.
 
-[Register for Young Eagles](https://www.yeday.org)
+[Register for Young Eagles](https://www.eaachapters.org/)
 
 ---
 
@@ -39,7 +40,7 @@ Families receive information on student membership, next-step education resource
 
 Registration is required in advance through EAA’s official Young Eagles system.
 
-[Register at YEday.org](https://www.yeday.org)
+[Register for Young Eagles](https://www.eaachapters.org/)
 
 A parent or legal guardian must be present on event day to complete required waivers.
 

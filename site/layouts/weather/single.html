@@ -1,10 +1,15 @@
 {{ define "main" }}
   {{ $embedURL := .Params.embedURL | default "https://weather.eaa22.org/" }}
-  <div class="container page-header">
-    <h1>Weather</h1>
-    <a class="button secondary" href="{{ $embedURL }}" target="_blank" rel="noopener">Open Weather in a New Tab</a>
+  <div class="section-title-band">
+    <div class="container section airport-heading">
+      <div>
+        <a href="/about/cottonwood-airport/">Cottonwood Airport</a>
+        <h1>{{ .Title }}</h1>
+      </div>
+      <a class="button secondary" href="{{ $embedURL }}" target="_blank" rel="noopener">Open Weather in a New Tab</a>
+    </div>
   </div>
-  <section class="weather-embed-page fade-in" aria-label="Weather">
+  <section class="weather-embed-page" aria-label="Weather">
     <iframe
       class="weather-embed-frame"
       src="{{ $embedURL }}"

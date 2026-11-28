@@ -1,0 +1,16 @@
+<div class="chapter-form-info">
+  {{ .RenderString (dict "display" "block") .Params.formOverview }}
+  {{ if .Params.showVisitInfo }}
+    <section class="contact-visit">
+      <h2>Cottonwood Airport</h2>
+      <p>5105 Auburn St, Rockford, IL</p>
+      <ul>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cottonwood+Airport%2C+5105+Auburn+St%2C+Rockford%2C+IL">Directions to Cottonwood Airport</a></li>
+        <li><a href="/about/cottonwood-airport/#first-visit">Visitor parking at Cottonwood Airport</a></li>
+      </ul>
+    </section>
+  {{ end }}
+  {{ with .Params.formPhoto }}
+    <img class="chapter-form-photo" src="{{ . }}" alt="{{ $.Params.formPhotoAlt }}" width="2000" height="850" loading="lazy">
+  {{ end }}
+</div>

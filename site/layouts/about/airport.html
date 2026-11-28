@@ -1,0 +1,45 @@
+{{ define "main" }}
+  <div class="section-title-band">
+    <div class="container section airport-heading">
+      <div>
+        <a href="/about/">About EAA Chapter 22</a>
+        <h1>{{ .Title }}</h1>
+        <p>5105 Auburn St, Rockford, IL</p>
+      </div>
+      <nav class="about-action-links" aria-label="Cottonwood Airport information">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Cottonwood+Airport%2C+5105+Auburn+St%2C+Rockford%2C+IL">Directions to Cottonwood Airport</a>
+        <a href="#cottonwood-airport--1c8">Cottonwood Airport History</a>
+        <a href="/airport-info/">Pilot Quick Reference</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="container section airport-visit" id="first-visit">
+    <div class="first-visit-layout">
+      <div>
+        <h2>Planning your first visit?</h2>
+        <p>A chapter meeting is a good way to meet local pilots and builders. Open an event to check where it takes place and for any registration instructions.</p>
+        <h3>Visitor parking at Cottonwood Airport</h3>
+        <p>Follow the entrance approach marked by the blue arrow. Park in the amber areas and keep the red hatched areas clear. The Chapter 22 hangar is marked in blue.</p>
+        <ul class="about-action-links">
+          <li><a href="/events/#upcoming-events">View the full event calendar</a></li>
+          <li><a href="/contact/">Ask us about parking, where to meet, or whether you need to RSVP.</a></li>
+        </ul>
+      </div>
+      <figure class="visitor-parking-map">
+        <a href="/images/cottonwood-visitor-parking-map.webp" aria-label="Open the full-size Cottonwood Airport visitor parking map">
+          <img src="/images/cottonwood-visitor-parking-map.webp" width="1052" height="1495" alt="Cottonwood visitor parking map showing four amber parking areas, red hatched no-parking areas, the blue chapter hangar, and the entrance approach from the bottom of the map.">
+        </a>
+        <figcaption><a href="/images/cottonwood-visitor-parking-map.webp">Open full-size parking map</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="site-tint">
+    <div class="container section">
+      <article class="chapter-article">
+        {{ .Content }}
+      </article>
+    </div>
+  </div>
+{{ end }}

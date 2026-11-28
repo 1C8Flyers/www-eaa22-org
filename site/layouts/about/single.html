@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <div class="section-title-band">
+    <div class="container section">
+      <a href="/about/">About EAA Chapter 22</a>
+      <h1>{{ .Title }}</h1>
+    </div>
+  </div>
+  <div class="container section">
+    <article class="chapter-article">
+      {{ .Content }}
+    </article>
+  </div>
+{{ end }}

@@ -92,6 +92,15 @@ At build/start time:
 3. (Optional manual) `scripts/extract-brand-colors.mjs`
    - Rebuilds `site/assets/css/brand.css` if you intentionally want to refresh the palette
 
+### Published URLs
+
+`npm run build:hugo` checks `scripts/published-routes.json`, a snapshot of the
+live sitemap taken for the redesign. Keep existing page paths or provide an
+explicit redirect at the old path. For snapshot event URLs that are no longer
+in the calendar feed, the build writes a redirect page to the upcoming schedule
+without overwriting any current event. Review the live sitemap again before
+launch to account for events published since the snapshot.
+
 ## Structure
 
 - `site/` Hugo site

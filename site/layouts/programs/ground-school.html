@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <section class="hero hero-image programs-hero programs-cover ground-school-cover">
+    <img class="hero-bg" src="{{ .Params.heroImage }}" alt="{{ .Params.heroAlt }}" style="object-position: {{ .Params.heroPosition }};" fetchpriority="high">
+    <div class="container hero-content">
+      <h1>{{ .Title }}</h1>
+      <div class="cta-row">
+        <a class="button primary hero-gold-action" href="/pilot-ground-school/sign-up/">Register for Ground School</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container section">
+    <article class="program-prose ground-school-overview">
+      {{ .Content }}
+    </article>
+  </div>
+{{ end }}
