@@ -5,7 +5,8 @@
       <span>EAA Chapter 22 - Rockford, IL</span>
     </a>
 
-    <div class="header-right">
+    <button class="nav-toggle button secondary" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menu</button>
+    <div class="header-right" id="site-navigation">
       {{ $current := .RelPermalink }}
       <nav class="nav" aria-label="Main navigation">
         {{ range site.Menus.main }}
@@ -56,6 +57,11 @@
   const header = document.querySelector('.site-header');
   if (!header) return;
 
+  const menu = header.querySelector('.nav-toggle');
+  const setMenu = (open) => menu.setAttribute('aria-expanded', String(open));
+  menu.hidden = false;
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+
   const dropdowns = Array.from(header.querySelectorAll('details.nav-dropdown'));
   if (!dropdowns.length) return;
 
@@ -72,11 +78,19 @@
   });
 
   document.addEventListener('click', (event) => {
-    if (!header.contains(event.target)) closeAllExcept(null);
+    if (!header.contains(event.target)) {
+      closeAllExcept(null);
+      setMenu(false);
+    }
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeAllExcept(null);
+    if (event.key !== 'Escape') return;
+    closeAllExcept(null);
+    if (menu.getClientRects().length && menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
   });
 })();
 </script>

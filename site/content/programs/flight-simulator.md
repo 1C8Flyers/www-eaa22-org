@@ -50,8 +50,8 @@ We are deeply grateful to [Students in Aviation](https://studentsinaviation.org/
 
 Their support has made it possible for more local students and families to experience aviation in a meaningful and encouraging way.
 
-## Learn More
+## Try the Simulator
 
-If you would like to learn more about the simulator or Chapter 22 aviation programs, we would love to hear from you.
+Contact Chapter 22 to ask about simulator availability and arrange a visit.
 
-<a class="button primary" href="https://www.eaa22.org/contact">Contact Us</a>
+<a class="button primary" href="/contact/">Ask About a Simulator Visit</a>

@@ -23,9 +23,11 @@ For multiple recent years, Chapter 22 has supported teen flight students with fu
 
 We are also grateful for access to training aircraft and instructors at modest rates, helping scholarship dollars go farther and serve more aspiring pilots.
 
-## Apply / Learn More
+## Application Status
 
-- [Scholarship Application](/programs/aviation-scholarships/scholarship-applications/)
+**Applications are currently closed.**
+
+- [View application status](/programs/aviation-scholarships/scholarship-applications/)
 - [Contact Chapter 22](/contact/)
 
 If you are a student, parent, mentor, or potential sponsor interested in aviation scholarship pathways, we’d love to connect.

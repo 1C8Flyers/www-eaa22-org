@@ -17,9 +17,16 @@
   </section>
 
   <section class="container section">
-    <article class="card fade-in">
+    <article class="card fade-in event-detail">
       <p><strong>Category:</strong> {{ .Params.category }}</p>
-      {{ .Content }}
+      {{ $description := .Params.description | default "" }}
+      {{ $meet := findRE `https://meet\.google\.com/[a-zA-Z0-9-]+` $description 1 }}
+      {{ if $meet }}
+        {{ $description = replaceRE `(?i)(?:Join with Google Meet:\s*)?(https://meet\.google\.com/[a-zA-Z0-9-]+)` "[Join on Google Meet](${1})" $description }}
+        {{ .RenderString $description }}
+      {{ else }}
+        {{ .Content }}
+      {{ end }}
       <div class="cta-row">
         <a class="button secondary" href="{{ .Params.icsPath }}">Download .ics</a>
         {{ with .Params.url }}<a class="button secondary" href="{{ . }}" target="_blank" rel="noopener">Source Event</a>{{ end }}

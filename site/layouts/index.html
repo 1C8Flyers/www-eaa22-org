@@ -8,38 +8,8 @@
       <h1>This is where aviation lives in Rockford.</h1>
       <p>Since 1956, EAA Chapter 22 has been the heartbeat of aviation at Cottonwood Airport — bringing pilots, builders, families, and future aviators together to fly, learn, and belong.</p>
       <div class="cta-row">
-        <a class="button primary" href="/events/">Come Fly With Us</a>
-        <a class="button secondary" href="/programs/">Explore Programs</a>
-        <a class="button secondary" href="https://www.facebook.com/share/g/1FwkVNMvaA/" target="_blank" rel="noopener">
-          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073c0 6.026 4.388 11.021 10.125 11.927v-8.437H7.078v-3.49h3.047V9.413c0-3.021 1.792-4.689 4.533-4.689 1.313 0 2.686.236 2.686.236v2.965h-1.514c-1.491 0-1.956.931-1.956 1.887v2.261h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.099 24 12.073z"/>
-          </svg>
-          <span>Facebook Group</span>
-        </a>
-        <a class="button secondary" href="/donate/">Support Us</a>
+        <a class="button primary" href="/events/#upcoming-events">See Upcoming Events</a>
       </div>
-    </div>
-  </section>
-
-  <section class="container section fade-in">
-    <h2>Life at Cottonwood</h2>
-    <div class="photo-strip">
-      {{ $photos := slice }}
-      {{ with site.Data.photos }}
-        {{ with .photos }}
-          {{ $photos = . }}
-        {{ end }}
-      {{ end }}
-
-      {{ if gt (len $photos) 0 }}
-        {{ range first 6 $photos }}
-          <img src="{{ .src }}" alt="{{ .alt }}" loading="lazy">
-        {{ end }}
-      {{ else }}
-        <img src="/images/photo-1.svg" alt="Chapter members at the airport" loading="lazy">
-        <img src="/images/photo-2.svg" alt="Aircraft parked on ramp" loading="lazy">
-        <img src="/images/photo-3.svg" alt="Young Eagles program day" loading="lazy">
-      {{ end }}
     </div>
   </section>
 
@@ -58,7 +28,7 @@
           {{ end }}
           {{ with .location }} • {{ . }}{{ end }}
         </p>
-        <p class="meta">Click below for details.</p>
+        <p class="meta">{{ .category }}</p>
         <div class="cta-row">
           <a class="button primary" href="/events/{{ .slug }}/">Details</a>
           <a class="button secondary" href="{{ .icsPath }}">Add to Calendar (.ics)</a>
@@ -72,6 +42,34 @@
         <p class="meta">Calendar sync may still be running. Please check back soon.</p>
       </article>
     {{ end }}
+    <p><a href="/events/#upcoming-events">View the full event calendar</a></p>
+  </section>
+
+  <section class="container section fade-in">
+    <h2>Life at Cottonwood</h2>
+    <div class="photo-strip">
+      {{ $photos := slice }}
+      {{ with site.Data.photos }}
+        {{ with .photos }}
+          {{ $photos = . }}
+        {{ end }}
+      {{ end }}
+
+      {{ if gt (len $photos) 0 }}
+        {{ range first 6 $photos }}
+          <figure>
+            <a href="{{ .full | default .src }}" aria-label="View larger photo: {{ .alt }}">
+              <img src="{{ .src }}" alt="{{ .alt }}" loading="lazy">
+            </a>
+            <figcaption>{{ .caption | default .alt }}</figcaption>
+          </figure>
+        {{ end }}
+      {{ else }}
+        <img src="/images/photo-1.svg" alt="Chapter members at the airport" loading="lazy">
+        <img src="/images/photo-2.svg" alt="Aircraft parked on ramp" loading="lazy">
+        <img src="/images/photo-3.svg" alt="Young Eagles program day" loading="lazy">
+      {{ end }}
+    </div>
   </section>
 
   <section class="container section fade-in home-why">

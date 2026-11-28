@@ -11,4 +11,8 @@ These sessions are designed to be educational, practical, and inspiring for yout
 - Intro to aircraft and flight operations
 - Age-appropriate career exploration
 
-If your Scouts woud like to schedule a workshop, please reach out on [Contact](/contact/).
+## Plan a Scout Workshop
+
+Contact the chapter with your group size and preferred dates to discuss a workshop.
+
+<a class="button primary" href="/contact/">Request a Scout Workshop</a>

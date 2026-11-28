@@ -35,13 +35,14 @@
       <button class="pill" data-category="Fly-In">Fly-In</button>
       <button class="pill" data-category="General">General</button>
     </div>
+    <p id="events-empty" role="status" {{ if .Pages }}hidden{{ end }}>No upcoming events in this category.</p>
 
     {{ $pages := sort .Pages "Params.start" "asc" }}
     {{ $scratch := newScratch }}
     {{ range $pages }}
       {{ $monthKey := (time .Params.start | time.Format "2006-01") }}
       {{ if ne ($scratch.Get "month") $monthKey }}
-        {{ if $scratch.Get "openGroup" }}</div>{{ end }}
+        {{ if $scratch.Get "openGroup" }}</div></div>{{ end }}
         <div class="month-group fade-in">
           <h2 class="month-title">{{ time .Params.start | time.Format "January 2006" }}</h2>
           <div class="grid events">
@@ -59,7 +60,6 @@
           {{ end }}
           {{ with .Params.location }} • {{ . }}{{ end }}
         </p>
-        <p class="meta">Click below for details.</p>
         <div class="cta-row">
           <a class="button primary" href="{{ .RelPermalink }}">Details</a>
           <a class="button secondary" href="{{ .Params.icsPath }}">Add to Calendar (.ics)</a>
@@ -74,21 +74,28 @@
     (() => {
       const buttons = Array.from(document.querySelectorAll('#category-filters .pill'));
       const cards = Array.from(document.querySelectorAll('.event-card'));
+      const months = document.querySelectorAll('.month-group');
+      const empty = document.querySelector('#events-empty');
 
       function applyFilter(category) {
         for (const card of cards) {
-          const value = card.getAttribute('data-category');
-          card.style.display = category === 'all' || category === value ? '' : 'none';
+          card.hidden = category !== 'all' && category !== card.dataset.category;
+        }
+        for (const month of months) month.hidden = !month.querySelector('.event-card:not([hidden])');
+        empty.hidden = cards.some((card) => !card.hidden);
+        for (const button of buttons) {
+          const selected = button.dataset.category === category;
+          button.classList.toggle('active', selected);
+          button.setAttribute('aria-pressed', String(selected));
         }
       }
 
       for (const button of buttons) {
         button.addEventListener('click', () => {
-          for (const b of buttons) b.classList.remove('active');
-          button.classList.add('active');
-          applyFilter(button.getAttribute('data-category'));
+          applyFilter(button.dataset.category);
         });
       }
+      applyFilter('all');
     })();
   </script>
 {{ end }}

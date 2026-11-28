@@ -163,17 +163,27 @@ a:hover { text-decoration: underline; }
   text-decoration: none;
 }
 
+.button.nav-toggle { display: none; }
+
 @media (max-width: 920px) {
   .site-header .bar {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    min-height: 60px;
+    gap: .5rem;
     padding: 0.5rem 0;
   }
+
+  .site-header .brand { flex: 1; font-size: .9rem; gap: .5rem; }
+  .site-header .brand-logo { flex: none; width: 36px; height: 36px; }
+  .button.nav-toggle:not([hidden]) { display: inline-flex; padding: .45rem .8rem; }
+  .nav-toggle:not([hidden])[aria-expanded="false"] + .header-right { display: none; }
 
   .header-right {
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
+    max-height: 65vh;
+    overflow-y: auto;
   }
 
   .nav {
@@ -181,8 +191,8 @@ a:hover { text-decoration: underline; }
   }
 
   .nav-menu {
-    left: 0;
-    right: auto;
+    position: static;
+    display: none;
   }
 
   .nav-dropdown[open] .nav-parent {
@@ -192,6 +202,7 @@ a:hover { text-decoration: underline; }
   }
 
   .nav-dropdown[open] .nav-menu {
+    display: block;
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -425,7 +436,12 @@ a:hover { text-decoration: underline; }
   border: 1px solid var(--brand-border);
 }
 
+.photo-strip figure { margin: 0; }
+.photo-strip figcaption { margin-top: .25rem; font-size: .875rem; overflow-wrap: anywhere; }
+#upcoming-events { scroll-margin-top: 5rem; }
+
 .month-group { margin-bottom: 2rem; }
+.event-detail { overflow-wrap: anywhere; }
 .month-title { margin-bottom: 0.8rem; color: var(--brand-primary); }
 
 .pill-group { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
@@ -654,5 +670,6 @@ a:hover { text-decoration: underline; }
 }
 
 @media (max-width: 720px) {
-  .photo-strip { grid-template-columns: 1fr; }
+  .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-strip img { height: auto; aspect-ratio: 4 / 3; }
 }

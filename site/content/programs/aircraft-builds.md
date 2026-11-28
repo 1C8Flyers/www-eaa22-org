@@ -11,4 +11,8 @@ Typical focus areas include:
 - Build-planning and project management
 - Peer mentoring from experienced builders and maintainers
 
-If you are interested in joining a build effort, contact the chapter through [Contact](/contact/).
+## Join a Build
+
+Ask the chapter which projects are active and when you can visit a work session.
+
+<a class="button primary" href="/contact/">Ask About Aircraft Builds</a>

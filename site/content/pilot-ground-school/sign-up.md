@@ -3,7 +3,7 @@ title: "Pilot Ground School Sign-Up"
 url: "/pilot-ground-school/sign-up/"
 ---
 
-The next Pilot Ground School session starts **January 13, 2027** and runs for **14 weeks**. Sign up below to express your interest in the upcoming session.
+The next Pilot Ground School session starts **January 13, 2027** and runs for **14 weeks**. Complete the form below to register.
 
 <style>
 .cf-signup{font-family:Arial,sans-serif;width:100%;max-width:100%;background:#fff;border-radius:14px;box-shadow:0 16px 30px rgba(15,23,42,.08);padding:22px}
@@ -42,5 +42,5 @@ The next Pilot Ground School session starts **January 13, 2027** and runs for **
   </div>
   <div class="cf-notice">By submitting this form, you agree to be added to our chapter events email list.</div>
   <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" />
-  <div class="cf-actions"><button class="cf-submit" type="submit">Submit</button></div>
+  <div class="cf-actions"><button class="cf-submit" type="submit">Register for Ground School</button></div>
 </form>
