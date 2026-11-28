@@ -100,6 +100,28 @@ function cleanDescription(input = "") {
     .trim();
 }
 
+const PHOTO_LINE = /^Photo:[ \t]*(https:\/\/\S+)[ \t]*$/im;
+
+function publicImageUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && !url.username && !url.password) return url.href;
+  } catch {}
+  return "";
+}
+
+function isImagePath(value) {
+  const url = publicImageUrl(value);
+  return url && /\.(avif|gif|jpe?g|png|webp)$/i.test(new URL(url).pathname);
+}
+
+function calendarImage(component) {
+  const image = component?.getFirstPropertyValue("image");
+  return publicImageUrl(image) || component?.getAllProperties("attach")
+    .map((property) => property.getFirstValue())
+    .find(isImagePath) || "";
+}
+
 function toGoogleCalendarRenderLink(evt) {
   const fmt = "yyyyLLdd'T'HHmmss'Z'";
   const startUTC = DateTime.fromISO(evt.start, { zone: TIMEZONE }).toUTC().toFormat(fmt);
@@ -168,7 +190,9 @@ function normalizeEvent(raw) {
   const { category, title } = parseCategory(rawTitle);
   const stableSlug = slugify(`${title}-${startDT.toFormat("yyyy-LL-dd")}`);
 
-  const description = cleanDescription(raw.description || "");
+  const cleaned = cleanDescription(raw.description || "");
+  const explicitImage = publicImageUrl(cleaned.match(PHOTO_LINE)?.[1]);
+  const description = explicitImage ? cleaned.replace(PHOTO_LINE, "").trim() : cleaned;
 
   const normalized = {
     id: friendlyId(raw.id || stableSlug, startDT.toISO()),
@@ -177,6 +201,7 @@ function normalizeEvent(raw) {
     end: endDT.toISO(),
     allDay,
     location: raw.location || "",
+    image: explicitImage || publicImageUrl(raw.image),
     description,
     excerpt: truncate(description),
     category,
@@ -231,6 +256,7 @@ async function fetchICS() {
         allDay: Boolean(event.startDate?.isDate),
         location: event.location,
         description: event.description,
+        image: calendarImage(event.component),
         url: event.url,
       });
     }
@@ -248,6 +274,7 @@ async function fetchICS() {
         allDay: Boolean(occurrence.startDate?.isDate),
         location: parent?.location,
         description: parent?.description,
+        image: calendarImage(parent?.component),
         url: parent?.url,
       });
     }
@@ -315,6 +342,7 @@ async function fetchGoogleApi() {
         allDay,
         location: item.location,
         description: item.description,
+        image: item.attachments?.find((attachment) => isImagePath(attachment.fileUrl))?.fileUrl,
         url: item.htmlLink,
       });
     }
@@ -353,7 +381,7 @@ async function writeEventArtifacts(events) {
   await clearGeneratedArtifacts();
 
   for (const event of events) {
-    const body = `---\ntitle: "${escapeFrontMatterValue(event.title)}"\nlayout: "single"\ntype: "events"\nslug: "${event.slug}"\nstart: "${event.start}"\nend: "${event.end}"\nallDay: ${event.allDay}\nlocation: "${escapeFrontMatterValue(event.location || "")}"\ncategory: "${escapeFrontMatterValue(event.category)}"\ndescription: "${escapeFrontMatterValue(event.description || "")}"\nexcerpt: "${escapeFrontMatterValue(event.excerpt || "")}"\nurl: "${escapeFrontMatterValue(event.url || "")}"\nicsPath: "${event.icsPath}"\ngoogleCalendarUrl: "${event.googleCalendarUrl}"\n---\n\n${event.description || event.excerpt || "Details coming soon."}\n`;
+    const body = `---\ntitle: "${escapeFrontMatterValue(event.title)}"\nlayout: "single"\ntype: "events"\nslug: "${event.slug}"\nstart: "${event.start}"\nend: "${event.end}"\nallDay: ${event.allDay}\nlocation: "${escapeFrontMatterValue(event.location || "")}"\nimage: "${escapeFrontMatterValue(event.image || "")}"\ncategory: "${escapeFrontMatterValue(event.category)}"\ndescription: "${escapeFrontMatterValue(event.description || "")}"\nexcerpt: "${escapeFrontMatterValue(event.excerpt || "")}"\nurl: "${escapeFrontMatterValue(event.url || "")}"\nicsPath: "${event.icsPath}"\ngoogleCalendarUrl: "${event.googleCalendarUrl}"\n---\n\n${event.description || event.excerpt || "Details coming soon."}\n`;
 
     await fs.writeFile(path.join(CONTENT_EVENTS_DIR, `${event.slug}.md`), body, "utf8");
     await fs.writeFile(path.join(ICS_DIR, `${event.slug}.ics`), buildICS(event), "utf8");

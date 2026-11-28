@@ -1,0 +1,15 @@
+{{ $start := time .start }}
+{{ $venue := replaceRE `,\s+[0-9]+\s.*$` "" .location }}
+<article class="card event-card" data-category="{{ .category }}">
+  <div class="event-card-copy">
+    <p class="event-card-date">
+      <time datetime="{{ .start }}">{{ $start | time.Format "Mon, Jan 2" }}</time>
+      <span>· {{ if .allDay }}All day{{ else }}{{ $start | time.Format "3:04 PM" }}{{ end }}</span>
+    </p>
+    <h3><a href="{{ .href }}">{{ .title }}</a></h3>
+    {{ with $venue }}<p class="meta">{{ . }}</p>{{ end }}
+  </div>
+  {{ with .image }}
+    <img class="event-card-photo" src="{{ . }}" width="84" height="68" loading="lazy" alt="" onerror="this.remove()">
+  {{ end }}
+</article>

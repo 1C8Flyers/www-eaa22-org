@@ -18,22 +18,7 @@
     {{ with $next }}
       <div class="grid events">
       {{ range . }}
-      <article class="card">
-        <h3><a href="/events/{{ .slug }}/">{{ .title }}</a></h3>
-        <p class="meta">
-          {{ if .allDay }}
-            {{ time .start | time.Format "Mon, Jan 2" }} • All day
-          {{ else }}
-            {{ time .start | time.Format "Mon, Jan 2 • 3:04 PM" }}
-          {{ end }}
-          {{ with .location }} • {{ . }}{{ end }}
-        </p>
-        <p class="meta">{{ .category }}</p>
-        <div class="cta-row">
-          <a class="button primary" href="/events/{{ .slug }}/">Details</a>
-          <a class="button secondary" href="{{ .icsPath }}">Add to Calendar (.ics)</a>
-        </div>
-      </article>
+        {{ partial "event-card.html" (dict "title" .title "start" .start "allDay" .allDay "location" (.location | default "") "category" .category "image" .image "href" (printf "/events/%s/" .slug)) }}
       {{ end }}
       </div>
     {{ else }}

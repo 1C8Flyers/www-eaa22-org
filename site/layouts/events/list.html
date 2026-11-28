@@ -50,21 +50,7 @@
         {{ $scratch.Set "openGroup" true }}
       {{ end }}
 
-      <article class="card event-card" data-category="{{ .Params.category }}">
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p class="meta">
-          {{ if .Params.allDay }}
-            {{ time .Params.start | time.Format "Mon, Jan 2" }} • All day
-          {{ else }}
-            {{ time .Params.start | time.Format "Mon, Jan 2 • 3:04 PM" }}
-          {{ end }}
-          {{ with .Params.location }} • {{ . }}{{ end }}
-        </p>
-        <div class="cta-row">
-          <a class="button primary" href="{{ .RelPermalink }}">Details</a>
-          <a class="button secondary" href="{{ .Params.icsPath }}">Add to Calendar (.ics)</a>
-        </div>
-      </article>
+      {{ partial "event-card.html" (dict "title" .Title "start" .Params.start "allDay" .Params.allDay "location" (.Params.location | default "") "category" .Params.category "image" .Params.image "href" .RelPermalink) }}
     {{ end }}
 
     {{ if $scratch.Get "openGroup" }}</div></div>{{ end }}
