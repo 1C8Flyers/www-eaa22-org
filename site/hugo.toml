@@ -6,6 +6,12 @@ timeZone = "America/Chicago"
 [params]
   description = "EAA Chapter 22 — Cottonwood Airport"
 
+[params.announcement]
+  title = "Ground School starts January 13, 2027"
+  text = "14-week Private Pilot Ground School"
+  url = "/pilot-ground-school/sign-up/"
+  linkText = "Register for Ground School"
+
 [services]
   [services.googleAnalytics]
     ID = "G-GF9NRRXFN8"
@@ -50,7 +56,7 @@ timeZone = "America/Chicago"
     weight = 50
   [[menu.main]]
     name = "Airport Info"
-    url = "/airport-info/"
+    url = "https://www.cottonwoodairport.com"
     parent = "about"
     weight = 61
 

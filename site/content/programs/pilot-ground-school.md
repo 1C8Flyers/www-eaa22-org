@@ -9,9 +9,9 @@ EAA Chapter 22 offers an affordable **Private Pilot Ground School** for aviation
 
 ## Upcoming session
 
-**Spring/Summer 2026 — Date TBD**
+**Starts January 13, 2027 — 14-week course**
 
-Use the chapter sign-up to be notified when the next class is scheduled.
+<p><a class="button primary" href="/pilot-ground-school/sign-up/">Register for Ground School</a></p>
 
 ## Course highlights
 

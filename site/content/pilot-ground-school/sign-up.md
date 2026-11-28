@@ -3,7 +3,7 @@ title: "Pilot Ground School Sign-Up"
 url: "/pilot-ground-school/sign-up/"
 ---
 
-Sign up below to be notified when the next Pilot Ground School session is scheduled.
+The next Pilot Ground School session starts **January 13, 2027** and runs for **14 weeks**. Sign up below to express your interest in the upcoming session.
 
 <style>
 .cf-signup{font-family:Arial,sans-serif;width:100%;max-width:100%;background:#fff;border-radius:14px;box-shadow:0 16px 30px rgba(15,23,42,.08);padding:22px}

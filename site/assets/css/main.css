@@ -368,6 +368,29 @@ a:hover { text-decoration: underline; }
 
 .card:hover { transform: translateY(-4px); }
 
+.session-announcement {
+  background: #eff6ff;
+  border-block: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  padding: 1.5rem 0;
+}
+
+.session-announcement-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.session-announcement h2 {
+  margin: 0 0 .35rem;
+  font-size: 1.4rem;
+}
+
+.session-announcement p { margin: 0; }
+.session-announcement .button { white-space: normal; text-align: center; }
+
 .grid {
   display: grid;
   gap: 1rem;
