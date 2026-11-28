@@ -61,7 +61,7 @@
             <a href="{{ .full | default .src }}" aria-label="View larger photo: {{ .alt }}">
               <img src="{{ .src }}" alt="{{ .alt }}" loading="lazy">
             </a>
-            <figcaption>{{ .caption | default .alt }}</figcaption>
+            {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
           </figure>
         {{ end }}
       {{ else }}
