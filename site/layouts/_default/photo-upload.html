@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <div class="section-title-band photo-upload-heading">
+    <div class="container section airport-heading">
+      <div>
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+      </div>
+      <a class="button secondary" href="{{ .Params.uploaderURL }}" target="_blank" rel="noopener">Open Photo Uploader in a New Tab</a>
+    </div>
+  </div>
+  <div class="photo-upload">
+    <iframe
+      class="upload-embed"
+      src="{{ .Params.uploaderURL }}"
+      title="EAA Chapter 22 Photo Upload Form">
+    </iframe>
+  </div>
+{{ end }}

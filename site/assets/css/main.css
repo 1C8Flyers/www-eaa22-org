@@ -1050,12 +1050,27 @@ main .cf-signup .cf-submit {
   font: inherit;
   font-weight: 600;
 }
-main iframe.upload-embed {
+.photo-upload {
+  background: #f8fafc;
+}
+
+.photo-upload-heading .section { padding-block: 1.15rem; }
+.photo-upload-heading h1:first-child { margin-top: 0; }
+
+.photo-upload .upload-embed {
+  display: block;
   width: 100%;
-  min-height: min(700px, 85vh);
-  border: 1px solid var(--brand-border);
-  border-radius: 8px;
-  background: var(--brand-card);
+  height: 62rem;
+  border: 0;
+}
+
+/* The hosted uploader stacks its fields below 650px. */
+@media (max-width: 650px) {
+  .photo-upload .upload-embed { height: 87rem; }
+}
+
+@media (max-width: 360px) {
+  .photo-upload .upload-embed { height: 91rem; }
 }
 
 .weather-embed-page {
