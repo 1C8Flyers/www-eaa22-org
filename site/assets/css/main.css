@@ -369,10 +369,11 @@ a:hover { text-decoration: underline; }
 .card:hover { transform: translateY(-4px); }
 
 .session-announcement {
-  background: #eff6ff;
-  border-block: 1px solid #bfdbfe;
-  color: #1e3a8a;
-  padding: 1.5rem 0;
+  background: #e8f3ef;
+  border-bottom: 1px solid #bfd8ce;
+  color: #28594c;
+  padding: .55rem 0;
+  font-size: .9rem;
 }
 
 .session-announcement-inner {
@@ -380,16 +381,22 @@ a:hover { text-decoration: underline; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
+  gap: .5rem 1rem;
 }
 
-.session-announcement h2 {
-  margin: 0 0 .35rem;
-  font-size: 1.4rem;
+.session-announcement-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem 1rem;
 }
 
 .session-announcement p { margin: 0; }
-.session-announcement .button { white-space: normal; text-align: center; }
+.session-announcement .button {
+  font-size: .9rem;
+  white-space: normal;
+  text-align: center;
+}
 
 .grid {
   display: grid;
