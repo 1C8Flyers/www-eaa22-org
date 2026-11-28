@@ -10,7 +10,11 @@
   <div class="container section">
     <article class="chapter-article">
       {{ with .Params.heroImage }}
-        <img class="article-feature-photo" src="{{ . }}" alt="{{ $.Params.heroAlt | default $.Title }}" fetchpriority="high">
+        {{ if $.Params.heroCredit }}
+          {{ partial "credited-photo.html" (dict "src" . "alt" ($.Params.heroAlt | default $.Title) "credit" (index site.Data.photoCredits $.Params.heroCredit) "priority" true) }}
+        {{ else }}
+          <img class="article-feature-photo" src="{{ . }}" alt="{{ $.Params.heroAlt | default $.Title }}" fetchpriority="high">
+        {{ end }}
       {{ end }}
       {{ .Content }}
     </article>

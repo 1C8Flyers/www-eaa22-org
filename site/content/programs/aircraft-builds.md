@@ -1,5 +1,8 @@
 ---
 title: "Aircraft Builds"
+heroImage: "/images/cottonwood-aircraft-build.webp"
+heroAlt: "A person working beneath an aircraft wing in a Cottonwood Airport hangar"
+heroCredit: "bekahRidings"
 ---
 
 Chapter 22 supports collaborative **aircraft build** and restoration activity that helps members develop practical skills and deeper systems knowledge.

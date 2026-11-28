@@ -602,6 +602,12 @@ main .chapter-form .cf-submit:hover { background: var(--brand-primary-hover); }
 .visitor-parking-map { margin: 0; }
 .visitor-parking-map img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .visitor-parking-map figcaption { margin-top: .5rem; }
+.airport-arrival-photo { max-width: 36rem; }
+
+@media (min-width: 721px) {
+  .airport-visit .visitor-parking-map { grid-column: 2; grid-row: 1 / span 2; }
+  .airport-arrival-photo { grid-column: 1; }
+}
 
 @media (max-width: 720px) {
   .first-visit-layout { grid-template-columns: minmax(0, 1fr); }
@@ -780,12 +786,17 @@ main .chapter-form .cf-submit:hover { background: var(--brand-primary-hover); }
   font: 600 2.4rem/1.12 var(--editorial-font);
 }
 
-.home-story img {
+.credited-photo { margin: 0; }
+.chapter-article .credited-photo { margin: 0 0 1.25rem; }
+.credited-photo img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 8px;
 }
+.credited-photo figcaption { text-align: right; margin-top: .25rem; }
+.photo-credit { color: var(--brand-muted); font-size: .8rem; }
+.photo-credit a { text-decoration: underline; text-underline-offset: .18em; }
 
 .home-story a, .home-paths a { text-decoration: underline; text-underline-offset: .18em; }
 .home-gallery .photo-strip img { border-radius: 8px; }
@@ -960,6 +971,7 @@ main .chapter-form .cf-submit:hover { background: var(--brand-primary-hover); }
 
 .photo-strip figure { margin: 0; }
 .photo-strip figcaption { margin-top: .25rem; font-size: .875rem; overflow-wrap: anywhere; }
+.photo-strip figcaption > span, .photo-viewer figcaption > span { display: block; }
 
 .photo-viewer {
   width: min(92vw, 64rem);
@@ -994,6 +1006,8 @@ main .chapter-form .cf-submit:hover { background: var(--brand-primary-hover); }
 .photo-viewer figure { margin: 0; }
 .photo-viewer img { display: block; width: 100%; height: min(69dvh, 42rem); object-fit: contain; }
 .photo-viewer figcaption { margin-top: .45rem; text-align: center; overflow-wrap: anywhere; }
+.photo-viewer .photo-credit { color: #dce8f7; }
+.photo-viewer .photo-credit a { color: inherit; }
 #upcoming-events, #first-visit, #calendar-subscribe { scroll-margin-top: calc(var(--site-header-height) + .5rem); }
 
 .month-group { margin-bottom: 2rem; }
@@ -1154,6 +1168,7 @@ main iframe.upload-embed {
 .donate-ways-list { padding-left: 1.2rem; }
 .donate-ways-list li + li { margin-top: .5rem; }
 .donate-closing { border-top: 1px solid var(--brand-border); }
+.donate-hangar-photo { max-width: 50rem; margin-top: 1.6rem; }
 
 @media (min-width: 760px) {
   .donate-impact-grid {

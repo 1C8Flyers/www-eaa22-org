@@ -18,7 +18,8 @@
     const thumbnail = link.querySelector('img');
     image.alt = thumbnail.alt;
     image.src = link.href;
-    caption.textContent = link.closest('figure').querySelector('figcaption')?.textContent || '';
+    const sourceCaption = link.closest('figure').querySelector('figcaption');
+    caption.replaceChildren(...Array.from(sourceCaption?.childNodes ?? [], (node) => node.cloneNode(true)));
     caption.hidden = !caption.textContent.trim();
     count.textContent = `${current + 1} / ${photos.length}`;
   }

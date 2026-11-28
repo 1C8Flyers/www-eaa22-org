@@ -1,0 +1,4 @@
+<figure class="credited-photo{{ with .class }} {{ . }}{{ end }}">
+  <img src="{{ .src }}" alt="{{ .alt }}" width="1500" height="1000" {{ if .priority }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+  <figcaption>{{ partial "photo-credit.html" .credit }}</figcaption>
+</figure>

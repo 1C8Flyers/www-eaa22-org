@@ -1,6 +1,7 @@
 {{ define "main" }}
   {{ $events := sort site.Data.events "start" "asc" }}
   {{ $next := first 3 $events }}
+  {{ $photoCredit := site.Data.photoCredits.bekahRidings }}
 
   <section class="home-hero">
     <img class="home-hero-photo" src="/images/cottonwood-biplane-ride.webp" width="2000" height="1500" alt="People getting ready for a ride in a colorful biplane outside the EAA hangar at Cottonwood Airport" fetchpriority="high">
@@ -48,7 +49,7 @@
         <p>At Cottonwood, aviation is something we do together. We share what we know, lend a hand on aircraft projects, and introduce the next generation to flying. A chapter meeting is a good place to get to know us.</p>
         <a href="/events/#upcoming-events">Find a chapter meeting</a>
       </div>
-      <img src="/images/chapter-group.webp" width="2000" height="850" alt="Chapter members posing with model aircraft inside a hangar" loading="lazy">
+      {{ partial "credited-photo.html" (dict "src" "/images/cottonwood-chapter-workbench.webp" "alt" "Three people gathered around a worktable in the hangar at Cottonwood Airport" "credit" $photoCredit) }}
     </div>
   </section>
 
@@ -84,11 +85,17 @@
 
       {{ if gt (len $photos) 0 }}
         {{ range first 6 $photos }}
+          {{ $credited := in $photoCredit.fileIds (.id | default "") }}
           <figure>
             <a href="{{ .full | default .src }}" data-gallery-photo aria-label="View larger photo: {{ .alt }}">
               <img src="{{ .src }}" alt="{{ .alt }}" loading="lazy">
             </a>
-            {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+            {{ if or .caption $credited }}
+              <figcaption>
+                {{ with .caption }}<span>{{ . }}</span>{{ end }}
+                {{ if $credited }}{{ partial "photo-credit.html" $photoCredit }}{{ end }}
+              </figcaption>
+            {{ end }}
           </figure>
         {{ end }}
       {{ else }}
